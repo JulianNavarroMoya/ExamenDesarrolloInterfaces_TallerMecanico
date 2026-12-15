@@ -42,6 +42,8 @@ public class PrincipalController {
     @FXML
     private Button btnAlta;
     @FXML
+    private Button btnFicha;
+    @FXML
     private Label lblTurismo;
     @FXML
     private Label lblFurgoneta;
@@ -70,6 +72,7 @@ public class PrincipalController {
 
         // El botón solo se puede pulsar si hay un vehículo seleccionado
         btnBorrar.disableProperty().bind(tablaVehiculos.getSelectionModel().selectedItemProperty().isNull());
+        btnFicha.disableProperty().bind(tablaVehiculos.getSelectionModel().selectedItemProperty().isNull());
 
         refrescar();
     }
@@ -133,6 +136,41 @@ public class PrincipalController {
             Alert alerta = new Alert(Alert.AlertType.ERROR);
             alerta.setTitle("Error");
             alerta.setHeaderText("No se ha podido abrir la ventana de alta");
+            alerta.setContentText(e.getMessage());
+            alerta.showAndWait();
+        }
+    }
+
+    /**
+     * Abre la ficha del vehículo seleccionado y, al cerrarla, refresca la ventana principal.
+     */
+    @FXML
+    protected void abrirFicha() {
+        Vehiculo seleccionado = tablaVehiculos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("ficha-vehiculo.fxml"));
+            Scene scene = new Scene(loader.load(), 780, 640);
+            scene.getStylesheets().add(App.class.getResource("estilos.css").toExternalForm());
+
+            FichaVehiculoController controller = loader.getController();
+            controller.setVehiculo(seleccionado);
+
+            Stage ventana = new Stage();
+            ventana.initOwner(tablaVehiculos.getScene().getWindow());
+            ventana.initModality(Modality.WINDOW_MODAL);
+            ventana.setTitle("Ficha de vehículo");
+            ventana.setScene(scene);
+            ventana.showAndWait();
+
+            refrescar();
+        } catch (IOException e) {
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("Error");
+            alerta.setHeaderText("No se ha podido abrir la ficha del vehículo");
             alerta.setContentText(e.getMessage());
             alerta.showAndWait();
         }

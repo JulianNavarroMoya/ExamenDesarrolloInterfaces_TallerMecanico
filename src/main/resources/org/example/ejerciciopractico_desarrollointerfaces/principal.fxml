@@ -51,6 +51,7 @@
                     </placeholder>
                 </TableView>
                 <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <Button fx:id="btnFicha" onAction="#abrirFicha" styleClass="boton-principal" text="Ficha"/>
                     <Button fx:id="btnBorrar" onAction="#borrarVehiculo" styleClass="boton-accion" text="Borrar"/>
                     <Button fx:id="btnAlta" onAction="#abrirAlta" styleClass="boton-principal" text="Alta"/>
                 </HBox>

@@ -86,6 +86,15 @@ public class VehiculoService {
     }
 
     /**
+     * Actualiza un vehículo que ya está en la lista.
+     *
+     * @param vehiculo vehículo con los datos modificados
+     */
+    public void update(Vehiculo vehiculo) {
+        VehiculoDAO.update(vehiculo);
+    }
+
+    /**
      * Cuenta cuántos vehículos hay de un tipo.
      *
      * @param tipo tipo de vehículo (Turismo, Furgoneta o Moto)
