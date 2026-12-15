@@ -151,6 +151,35 @@ public class VehiculoService {
     }
 
     /**
+     * Comprueba los datos de una reparación nueva.
+     *
+     * @param fecha   fecha de la reparación (obligatoria)
+     * @param motivo  motivo en texto breve (obligatorio)
+     * @param importe importe escrito por el usuario (obligatorio y positivo)
+     * @return mensaje de error, o cadena vacía si los datos son correctos
+     */
+    public String validarReparacion(LocalDate fecha, String motivo, String importe) {
+        if (fecha == null) {
+            return "La fecha de la reparación es obligatoria.";
+        }
+        if (motivo == null || motivo.trim().isEmpty()) {
+            return "El motivo de la reparación es obligatorio.";
+        }
+        if (importe == null || importe.trim().isEmpty()) {
+            return "El importe es obligatorio.";
+        }
+        try {
+            double valor = Double.parseDouble(importe.trim().replace(",", "."));
+            if (valor <= 0) {
+                return "El importe debe ser un número positivo.";
+            }
+        } catch (NumberFormatException e) {
+            return "El importe debe ser un número (por ejemplo 120,50).";
+        }
+        return "";
+    }
+
+    /**
      * Indica si un texto está formado solo por números.
      *
      * @param texto texto que se quiere comprobar

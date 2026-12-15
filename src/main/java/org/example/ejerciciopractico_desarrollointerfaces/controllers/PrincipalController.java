@@ -153,7 +153,7 @@ public class PrincipalController {
 
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("ficha-vehiculo.fxml"));
-            Scene scene = new Scene(loader.load(), 780, 640);
+            Scene scene = new Scene(loader.load(), 860, 760);
             scene.getStylesheets().add(App.class.getResource("estilos.css").toExternalForm());
 
             FichaVehiculoController controller = loader.getController();

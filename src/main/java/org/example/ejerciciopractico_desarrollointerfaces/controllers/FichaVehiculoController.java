@@ -2,9 +2,12 @@ package org.example.ejerciciopractico_desarrollointerfaces.controllers;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import org.example.ejerciciopractico_desarrollointerfaces.models.Reparacion;
 import org.example.ejerciciopractico_desarrollointerfaces.models.Vehiculo;
@@ -37,6 +40,12 @@ public class FichaVehiculoController {
     private TableColumn<Reparacion, String> colMotivo;
     @FXML
     private TableColumn<Reparacion, String> colImporte;
+    @FXML
+    private DatePicker dpFechaReparacion;
+    @FXML
+    private TextField txtMotivo;
+    @FXML
+    private TextField txtImporte;
 
     private final VehiculoService service = new VehiculoService();
 
@@ -71,6 +80,35 @@ public class FichaVehiculoController {
         lblTelefono.setText(vehiculo.getTelefono().isEmpty() ? "-" : vehiculo.getTelefono());
 
         tablaReparaciones.setItems(vehiculo.getReparaciones());
+    }
+
+    /**
+     * Añade al historial la reparación escrita en el formulario.
+     */
+    @FXML
+    protected void nuevaReparacion() {
+        String error = service.validarReparacion(dpFechaReparacion.getValue(),
+                txtMotivo.getText(), txtImporte.getText());
+
+        if (!error.isEmpty()) {
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("Datos incorrectos");
+            alerta.setHeaderText("No se puede registrar la reparación");
+            alerta.setContentText(error);
+            alerta.showAndWait();
+            return;
+        }
+
+        double importe = Double.parseDouble(txtImporte.getText().trim().replace(",", "."));
+        Reparacion reparacion = new Reparacion(dpFechaReparacion.getValue(),
+                txtMotivo.getText().trim(), importe);
+
+        // La tabla ya muestra la lista del vehículo, así que la reparación aparece al momento
+        vehiculo.getReparaciones().add(reparacion);
+
+        dpFechaReparacion.setValue(null);
+        txtMotivo.clear();
+        txtImporte.clear();
     }
 
     /**

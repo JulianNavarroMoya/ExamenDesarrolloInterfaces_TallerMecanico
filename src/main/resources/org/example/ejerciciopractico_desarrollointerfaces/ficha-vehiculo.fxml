@@ -2,9 +2,11 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
@@ -60,6 +62,22 @@
                     <Label text="Este vehículo no tiene reparaciones"/>
                 </placeholder>
             </TableView>
+
+            <VBox spacing="8.0">
+                <Label styleClass="subtitulo" text="Nueva reparación"/>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label text="Fecha *"/>
+                    <DatePicker fx:id="dpFechaReparacion" prefWidth="150.0" promptText="dd/mm/aaaa"/>
+                    <Label text="Motivo *"/>
+                    <TextField fx:id="txtMotivo" prefWidth="260.0" promptText="Texto breve"/>
+                    <Label text="Importe *"/>
+                    <TextField fx:id="txtImporte" prefWidth="110.0" promptText="120,50"/>
+                </HBox>
+                <HBox alignment="CENTER_RIGHT">
+                    <Button fx:id="btnNuevaReparacion" onAction="#nuevaReparacion"
+                            styleClass="boton-accion" text="Nueva reparación"/>
+                </HBox>
+            </VBox>
         </VBox>
     </center>
 
