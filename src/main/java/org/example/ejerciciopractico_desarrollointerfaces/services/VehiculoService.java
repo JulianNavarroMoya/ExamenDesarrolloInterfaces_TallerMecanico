@@ -3,6 +3,7 @@ package org.example.ejerciciopractico_desarrollointerfaces.services;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import org.example.ejerciciopractico_desarrollointerfaces.dao.VehiculoDAO;
+import org.example.ejerciciopractico_desarrollointerfaces.models.Reparacion;
 import org.example.ejerciciopractico_desarrollointerfaces.models.Vehiculo;
 
 /**
@@ -60,5 +61,36 @@ public class VehiculoService {
      */
     public void delete(Vehiculo vehiculo) {
         VehiculoDAO.delete(vehiculo);
+    }
+
+    /**
+     * Cuenta cuántos vehículos hay de un tipo.
+     *
+     * @param tipo tipo de vehículo (Turismo, Furgoneta o Moto)
+     * @return número de vehículos de ese tipo
+     */
+    public int contarPorTipo(String tipo) {
+        int contador = 0;
+        for (Vehiculo vehiculo : VehiculoDAO.findAll()) {
+            if (vehiculo.getTipo().equals(tipo)) {
+                contador++;
+            }
+        }
+        return contador;
+    }
+
+    /**
+     * Suma los importes de todas las reparaciones del taller.
+     *
+     * @return total facturado en euros
+     */
+    public double totalFacturado() {
+        double total = 0;
+        for (Vehiculo vehiculo : VehiculoDAO.findAll()) {
+            for (Reparacion reparacion : vehiculo.getReparaciones()) {
+                total += reparacion.getImporte();
+            }
+        }
+        return total;
     }
 }

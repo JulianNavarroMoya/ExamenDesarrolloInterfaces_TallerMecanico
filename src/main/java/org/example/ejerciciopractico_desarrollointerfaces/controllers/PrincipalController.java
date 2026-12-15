@@ -5,6 +5,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -32,6 +33,14 @@ public class PrincipalController {
     private ChoiceBox<String> comboTipo;
     @FXML
     private Button btnBorrar;
+    @FXML
+    private Label lblTurismo;
+    @FXML
+    private Label lblFurgoneta;
+    @FXML
+    private Label lblMoto;
+    @FXML
+    private Label lblTotalFacturado;
 
     private final VehiculoService service = new VehiculoService();
 
@@ -55,6 +64,7 @@ public class PrincipalController {
         btnBorrar.disableProperty().bind(tablaVehiculos.getSelectionModel().selectedItemProperty().isNull());
 
         aplicarFiltro();
+        actualizarResumen();
     }
 
     /**
@@ -83,6 +93,17 @@ public class PrincipalController {
         if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
             service.delete(seleccionado);
             aplicarFiltro();
+            actualizarResumen();
         }
+    }
+
+    /**
+     * Recuenta los vehículos de cada tipo y suma lo facturado por el taller.
+     */
+    private void actualizarResumen() {
+        lblTurismo.setText("Turismo: " + service.contarPorTipo("Turismo"));
+        lblFurgoneta.setText("Furgoneta: " + service.contarPorTipo("Furgoneta"));
+        lblMoto.setText("Moto: " + service.contarPorTipo("Moto"));
+        lblTotalFacturado.setText(String.format("Total facturado: %.2f €", service.totalFacturado()));
     }
 }

@@ -52,10 +52,31 @@
     -fx-text-fill: white;
 }
 
-/* Paneles con fondo gris claro */
+/* Panel de resumen: cabecera centrada, cuerpo y pie separados por líneas */
 .panel-resumen {
     -fx-background-color: #F2F4F7;
-    -fx-padding: 16;
+    -fx-padding: 0;
     -fx-border-color: #1F3A5F;
     -fx-border-width: 1;
+}
+
+.resumen-cabecera {
+    -fx-font-size: 16pt;
+    -fx-text-fill: #1F3A5F;
+    -fx-background-color: #E3E8EF;
+    -fx-padding: 8 12 8 12;
+    -fx-border-color: transparent transparent #1F3A5F transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.resumen-cuerpo {
+    -fx-padding: 12;
+}
+
+.resumen-total {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F3A5F;
+    -fx-padding: 8 12 8 12;
+    -fx-border-color: #1F3A5F transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
 }
