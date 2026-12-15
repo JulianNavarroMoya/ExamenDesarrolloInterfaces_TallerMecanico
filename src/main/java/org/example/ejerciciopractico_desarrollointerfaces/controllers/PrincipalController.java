@@ -1,6 +1,9 @@
 package org.example.ejerciciopractico_desarrollointerfaces.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -8,8 +11,10 @@ import javafx.scene.control.TextField;
 import org.example.ejerciciopractico_desarrollointerfaces.models.Vehiculo;
 import org.example.ejerciciopractico_desarrollointerfaces.services.VehiculoService;
 
+import java.util.Optional;
+
 /**
- * Controlador de la ventana principal: listado y búsqueda de vehículos.
+ * Controlador de la ventana principal: listado, búsqueda y baja de vehículos.
  */
 public class PrincipalController {
 
@@ -25,11 +30,13 @@ public class PrincipalController {
     private TextField txtBuscarMatricula;
     @FXML
     private ChoiceBox<String> comboTipo;
+    @FXML
+    private Button btnBorrar;
 
     private final VehiculoService service = new VehiculoService();
 
     /**
-     * Prepara las columnas, el filtro de tipo y los listeners de la búsqueda.
+     * Prepara las columnas, el filtro de tipo, los listeners y el botón de baja.
      */
     @FXML
     public void initialize() {
@@ -44,6 +51,9 @@ public class PrincipalController {
         comboTipo.getSelectionModel().selectedItemProperty()
                 .addListener((observable, viejo, nuevo) -> aplicarFiltro());
 
+        // El botón solo se puede pulsar si hay un vehículo seleccionado
+        btnBorrar.disableProperty().bind(tablaVehiculos.getSelectionModel().selectedItemProperty().isNull());
+
         aplicarFiltro();
     }
 
@@ -52,5 +62,27 @@ public class PrincipalController {
      */
     private void aplicarFiltro() {
         tablaVehiculos.setItems(service.buscar(txtBuscarMatricula.getText(), comboTipo.getValue()));
+    }
+
+    /**
+     * Borra el vehículo seleccionado después de pedir confirmación.
+     */
+    @FXML
+    protected void borrarVehiculo() {
+        Vehiculo seleccionado = tablaVehiculos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            return;
+        }
+
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+        alerta.setTitle("Borrar vehículo");
+        alerta.setHeaderText("¿Borrar el vehículo " + seleccionado.getMatricula() + "?");
+        alerta.setContentText("También se borrará su historial de reparaciones.");
+
+        Optional<ButtonType> respuesta = alerta.showAndWait();
+        if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
+            service.delete(seleccionado);
+            aplicarFiltro();
+        }
     }
 }

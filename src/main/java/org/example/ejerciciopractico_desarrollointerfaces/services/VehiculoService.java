@@ -52,4 +52,13 @@ public class VehiculoService {
         }
         return resultado;
     }
+
+    /**
+     * Borra un vehículo del taller junto con su historial de reparaciones.
+     *
+     * @param vehiculo vehículo que se quiere eliminar
+     */
+    public void delete(Vehiculo vehiculo) {
+        VehiculoDAO.delete(vehiculo);
+    }
 }
