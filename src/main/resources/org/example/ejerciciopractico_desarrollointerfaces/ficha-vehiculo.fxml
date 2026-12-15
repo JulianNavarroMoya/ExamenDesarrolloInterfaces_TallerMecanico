@@ -63,6 +63,11 @@
                 </placeholder>
             </TableView>
 
+            <HBox alignment="CENTER_LEFT" spacing="24.0">
+                <Label fx:id="lblNumeroReparaciones" text="Reparaciones: 0"/>
+                <Label fx:id="lblCosteTotal" styleClass="subtitulo" text="Coste total: 0,00 €"/>
+            </HBox>
+
             <VBox spacing="8.0">
                 <Label styleClass="subtitulo" text="Nueva reparación"/>
                 <HBox alignment="CENTER_LEFT" spacing="10.0">

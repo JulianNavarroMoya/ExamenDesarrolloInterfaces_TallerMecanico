@@ -46,6 +46,10 @@ public class FichaVehiculoController {
     private TextField txtMotivo;
     @FXML
     private TextField txtImporte;
+    @FXML
+    private Label lblNumeroReparaciones;
+    @FXML
+    private Label lblCosteTotal;
 
     private final VehiculoService service = new VehiculoService();
 
@@ -80,6 +84,7 @@ public class FichaVehiculoController {
         lblTelefono.setText(vehiculo.getTelefono().isEmpty() ? "-" : vehiculo.getTelefono());
 
         tablaReparaciones.setItems(vehiculo.getReparaciones());
+        actualizarTotales();
     }
 
     /**
@@ -109,6 +114,15 @@ public class FichaVehiculoController {
         dpFechaReparacion.setValue(null);
         txtMotivo.clear();
         txtImporte.clear();
+        actualizarTotales();
+    }
+
+    /**
+     * Muestra cuántas reparaciones tiene el vehículo y cuánto suman.
+     */
+    private void actualizarTotales() {
+        lblNumeroReparaciones.setText("Reparaciones: " + service.contarReparaciones(vehiculo));
+        lblCosteTotal.setText(String.format("Coste total: %.2f €", service.costeReparaciones(vehiculo)));
     }
 
     /**

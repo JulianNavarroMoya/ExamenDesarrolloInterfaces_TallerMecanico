@@ -111,6 +111,30 @@ public class VehiculoService {
     }
 
     /**
+     * Cuenta las reparaciones de un vehículo.
+     *
+     * @param vehiculo vehículo del que se quieren contar las reparaciones
+     * @return número de reparaciones del vehículo
+     */
+    public int contarReparaciones(Vehiculo vehiculo) {
+        return vehiculo.getReparaciones().size();
+    }
+
+    /**
+     * Suma el importe de las reparaciones de un vehículo.
+     *
+     * @param vehiculo vehículo del que se quieren sumar las reparaciones
+     * @return coste total de las reparaciones en euros
+     */
+    public double costeReparaciones(Vehiculo vehiculo) {
+        double total = 0;
+        for (Reparacion reparacion : vehiculo.getReparaciones()) {
+            total += reparacion.getImporte();
+        }
+        return total;
+    }
+
+    /**
      * Suma los importes de todas las reparaciones del taller.
      *
      * @return total facturado en euros
