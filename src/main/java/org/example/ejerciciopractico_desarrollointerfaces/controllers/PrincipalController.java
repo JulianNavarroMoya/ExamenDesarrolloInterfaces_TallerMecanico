@@ -1,6 +1,8 @@
 package org.example.ejerciciopractico_desarrollointerfaces.controllers;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -9,9 +11,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import org.example.ejerciciopractico_desarrollointerfaces.App;
 import org.example.ejerciciopractico_desarrollointerfaces.models.Vehiculo;
 import org.example.ejerciciopractico_desarrollointerfaces.services.VehiculoService;
 
+import java.io.IOException;
 import java.util.Optional;
 
 /**
@@ -33,6 +39,8 @@ public class PrincipalController {
     private ChoiceBox<String> comboTipo;
     @FXML
     private Button btnBorrar;
+    @FXML
+    private Button btnAlta;
     @FXML
     private Label lblTurismo;
     @FXML
@@ -63,6 +71,13 @@ public class PrincipalController {
         // El botón solo se puede pulsar si hay un vehículo seleccionado
         btnBorrar.disableProperty().bind(tablaVehiculos.getSelectionModel().selectedItemProperty().isNull());
 
+        refrescar();
+    }
+
+    /**
+     * Vuelve a leer los datos y actualiza el listado y el resumen.
+     */
+    public void refrescar() {
         aplicarFiltro();
         actualizarResumen();
     }
@@ -92,8 +107,34 @@ public class PrincipalController {
         Optional<ButtonType> respuesta = alerta.showAndWait();
         if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
             service.delete(seleccionado);
-            aplicarFiltro();
-            actualizarResumen();
+            refrescar();
+        }
+    }
+
+    /**
+     * Abre la ventana de alta de vehículo y, al cerrarla, refresca la ventana principal.
+     */
+    @FXML
+    protected void abrirAlta() {
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("alta-vehiculo.fxml"));
+            Scene scene = new Scene(loader.load(), 620, 460);
+            scene.getStylesheets().add(App.class.getResource("estilos.css").toExternalForm());
+
+            Stage ventana = new Stage();
+            ventana.initOwner(tablaVehiculos.getScene().getWindow());
+            ventana.initModality(Modality.WINDOW_MODAL);
+            ventana.setTitle("Alta de vehículo");
+            ventana.setScene(scene);
+            ventana.showAndWait();
+
+            refrescar();
+        } catch (IOException e) {
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("Error");
+            alerta.setHeaderText("No se ha podido abrir la ventana de alta");
+            alerta.setContentText(e.getMessage());
+            alerta.showAndWait();
         }
     }
 

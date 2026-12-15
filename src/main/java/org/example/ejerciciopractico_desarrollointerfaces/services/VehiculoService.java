@@ -6,6 +6,8 @@ import org.example.ejerciciopractico_desarrollointerfaces.dao.VehiculoDAO;
 import org.example.ejerciciopractico_desarrollointerfaces.models.Reparacion;
 import org.example.ejerciciopractico_desarrollointerfaces.models.Vehiculo;
 
+import java.time.LocalDate;
+
 /**
  * Reglas de negocio del taller: listado, filtros, totales y validaciones.
  */
@@ -26,10 +28,21 @@ public class VehiculoService {
     /**
      * Devuelve los tipos de vehículo que puede elegir el usuario.
      *
-     * @return lista con "Todos", "Turismo", "Furgoneta" y "Moto"
+     * @return lista con "Turismo", "Furgoneta" y "Moto"
+     */
+    public ObservableList<String> tiposVehiculo() {
+        return FXCollections.observableArrayList("Turismo", "Furgoneta", "Moto");
+    }
+
+    /**
+     * Devuelve los tipos para el filtro, empezando por "Todos".
+     *
+     * @return lista con "Todos" y los tres tipos de vehículo
      */
     public ObservableList<String> tipos() {
-        return FXCollections.observableArrayList(TODOS, "Turismo", "Furgoneta", "Moto");
+        ObservableList<String> lista = tiposVehiculo();
+        lista.add(0, TODOS);
+        return lista;
     }
 
     /**
@@ -64,6 +77,15 @@ public class VehiculoService {
     }
 
     /**
+     * Guarda un vehículo nuevo.
+     *
+     * @param vehiculo vehículo que se quiere dar de alta
+     */
+    public void save(Vehiculo vehiculo) {
+        VehiculoDAO.save(vehiculo);
+    }
+
+    /**
      * Cuenta cuántos vehículos hay de un tipo.
      *
      * @param tipo tipo de vehículo (Turismo, Furgoneta o Moto)
@@ -92,5 +114,45 @@ public class VehiculoService {
             }
         }
         return total;
+    }
+
+    /**
+     * Comprueba los datos del alta de un vehículo.
+     *
+     * @param matricula   matrícula escrita (obligatoria)
+     * @param tipo        tipo elegido en el desplegable (obligatorio)
+     * @param propietario nombre y apellidos (obligatorio)
+     * @param telefono    teléfono (opcional, solo números)
+     * @return mensaje de error, o cadena vacía si los datos son correctos
+     */
+    public String validarVehiculo(String matricula, String tipo, String propietario, String telefono) {
+        if (matricula == null || matricula.trim().isEmpty()) {
+            return "La matrícula es obligatoria.";
+        }
+        if (tipo == null || tipo.trim().isEmpty()) {
+            return "El tipo de vehículo es obligatorio.";
+        }
+        if (propietario == null || propietario.trim().isEmpty()) {
+            return "El propietario es obligatorio.";
+        }
+        if (!telefono.trim().isEmpty() && !esSoloNumeros(telefono.trim())) {
+            return "El teléfono solo puede contener números.";
+        }
+        return "";
+    }
+
+    /**
+     * Indica si un texto está formado solo por números.
+     *
+     * @param texto texto que se quiere comprobar
+     * @return true si todos sus caracteres son dígitos
+     */
+    private boolean esSoloNumeros(String texto) {
+        for (int i = 0; i < texto.length(); i++) {
+            if (!Character.isDigit(texto.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 }
