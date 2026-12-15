@@ -1,7 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="cabecera">
+            <padding>
+                <Insets bottom="12.0" left="20.0" right="20.0" top="12.0"/>
+            </padding>
+            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                <Label styleClass="titulo-cabecera" text="Taller AutoPlus"/>
+                <Label styleClass="subtitulo-cabecera" text="Gestión de vehículos y reparaciones"/>
+            </VBox>
+            <Label styleClass="alumno" text="Julián Navarro Moya"/>
+        </HBox>
+    </top>
 </BorderPane>

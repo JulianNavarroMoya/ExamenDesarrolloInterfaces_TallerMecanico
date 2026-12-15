@@ -21,6 +21,7 @@ public class App extends Application {
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(App.class.getResource("principal.fxml"));
         Scene scene = new Scene(loader.load(), 900, 600);
+        scene.getStylesheets().add(App.class.getResource("estilos.css").toExternalForm());
 
         stage.setTitle("Taller AutoPlus");
         stage.setScene(scene);

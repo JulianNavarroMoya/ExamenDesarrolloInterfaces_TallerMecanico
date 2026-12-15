@@ -1,0 +1,61 @@
+/*
+ * Hoja de estilos común del taller AutoPlus.
+ * Colores del manual de estilo: azul #1F3A5F y amarillo #F5B700.
+ */
+
+/* Tipografía única para toda la aplicación */
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14pt;
+}
+
+/* Títulos y subtítulos */
+.titulo {
+    -fx-font-size: 22pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F3A5F;
+}
+
+.subtitulo {
+    -fx-font-size: 16pt;
+}
+
+/* Botones */
+.boton-principal {
+    -fx-background-color: #1F3A5F;
+    -fx-text-fill: white;
+}
+
+.boton-accion {
+    -fx-background-color: #F5B700;
+    -fx-text-fill: #1F3A5F;
+}
+
+/* Cabecera azul que se repite en las tres ventanas */
+.cabecera {
+    -fx-background-color: #1F3A5F;
+}
+
+.titulo-cabecera {
+    -fx-font-size: 22pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.subtitulo-cabecera {
+    -fx-font-size: 16pt;
+    -fx-text-fill: white;
+}
+
+.alumno {
+    -fx-font-size: 14pt;
+    -fx-text-fill: white;
+}
+
+/* Paneles con fondo gris claro */
+.panel-resumen {
+    -fx-background-color: #F2F4F7;
+    -fx-padding: 16;
+    -fx-border-color: #1F3A5F;
+    -fx-border-width: 1;
+}
