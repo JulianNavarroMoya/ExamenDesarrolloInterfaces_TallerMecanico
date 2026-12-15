@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -30,6 +32,12 @@
                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
             </padding>
             <Label styleClass="titulo" text="Vehículos"/>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Label text="Matrícula:"/>
+                <TextField fx:id="txtBuscarMatricula" prefWidth="180.0" promptText="Parte de la matrícula"/>
+                <Label text="Tipo:"/>
+                <ChoiceBox fx:id="comboTipo" prefWidth="150.0"/>
+            </HBox>
             <TableView fx:id="tablaVehiculos" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colMatricula" prefWidth="150.0" text="Matrícula"/>
